@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universidad Gerardo Barrios — Huellitas</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; font-family: 'Segoe UI', sans-serif; }
+  body {
+    background:url('https://img.freepik.com/vector-gratis/fondo-huellas-patas-diseno-plano_23-2151163102.jpg') no-repeat center center fixed;
+    background-size:cover;
+    display:flex; justify-content:center; align-items:center; height:100vh;
+  }
+  .glass-card {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 40px 30px;
+    width: 350px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  h2 { text-align:center; color:#fff; margin-bottom: 20px; text-shadow: 0 2px 6px rgba(0,0,0,0.5); }
+  label { display:block; margin:10px 0 5px; color:#fff; font-size:14px; }
+  input { width:100%; padding:10px; margin-bottom:10px; border:none; border-radius:10px; outline:none; background: rgba(255,255,255,0.15); color:#fff; font-size:14px; }
+  input::placeholder { color: #eee; }
+  button { width:100%; padding:12px; margin-top:10px; border:none; border-radius:10px; background: rgba(0,102,204,0.7); color:#fff; font-weight:bold; cursor:pointer; transition: background 0.3s ease; }
+  button:hover { background: rgba(0,102,204,1); }
+  .toggle { text-align:center; margin-top:12px; color:#fff; font-size:13px; cursor:pointer; text-decoration: underline; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+
+<div class="glass-card" id="login-card">
+  <h2>Universidad Gerardo Barrios — Huellitas</h2>
+
+  <!-- Formulario Estudiante -->
+  <form id="login-form" action="procesar.php" method="POST">
+    <label for="usuario">Usuario (estudiante)</label>
+    <input type="text" name="usuario" id="usuario" placeholder="smis089636" required>
+    <label for="clave">Contraseña</label>
+    <input type="password" name="clave" id="clave" placeholder="••••••••" required>
+    <button type="submit">Iniciar Sesión</button>
+  </form>
+
+  <!-- Formulario Registro -->
+  <form id="register-form" class="hidden" action="registrar.php" method="POST">
+    <label for="nuevo_usuario">Nuevo Usuario</label>
+    <input type="text" name="nuevo_usuario" id="nuevo_usuario" placeholder="Crea tu usuario" required>
+    <label for="nueva_clave">Contraseña</label>
+    <input type="password" name="nueva_clave" id="nueva_clave" placeholder="Crea tu contraseña" required>
+    <button type="submit">Registrarse</button>
+  </form>
+
+  <div class="toggle" id="toggle-form">¿No eres estudiante? Regístrate aquí</div>
+</div>
+
+<script>
+  const toggle = document.getElementById('toggle-form');
+  const loginForm = document.getElementById('login-form');
+  const registerForm = document.getElementById('register-form');
+
+  toggle.addEventListener('click', () => {
+    loginForm.classList.toggle('hidden');
+    registerForm.classList.toggle('hidden');
+    toggle.textContent = toggle.textContent.includes('Regístrate') ? 'Volver al inicio de sesión' : '¿No eres estudiante? Regístrate aquí';
+  });
+</script>
+
+</body>
+</html>
